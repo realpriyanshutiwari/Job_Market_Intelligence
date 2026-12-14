@@ -1,0 +1,35 @@
+# Never commit data or secrets
+data/raw/*
+data/processed/*
+data/subset/
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+data/annotations/gold.jsonl
+.env
+models/*
+!models/.gitkeep
+docs/
+reports/
+README.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv-ls/
+*.egg-info/
+.pytest_cache/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Annotations: COMMIT your hand labels (gold.jsonl, ranking_judgments.csv, title_labels.csv),
+# but not generated/synthetic helper files
+data/annotations/synthetic_gold.jsonl
+data/annotations/*_SILVER.csv
+data/annotations/*_TODO.csv
+data/annotations/to_annotate_*.json
+# contain full scraped posting text; keep local
+data/annotations/claude_prelabels.json
+data/annotations/ls_export*.json
+data/annotations/from_scratch_*.json

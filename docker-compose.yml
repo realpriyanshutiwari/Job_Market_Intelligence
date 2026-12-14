@@ -1,0 +1,39 @@
+# Database only:            docker compose up -d db
+# Database + app:           docker compose up -d --build
+# Run a pipeline step:      docker compose run --rm app make pipeline
+#                           docker compose run --rm app make smoke        (synthetic data, offline)
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: jmi
+      POSTGRES_PASSWORD: jmi
+      POSTGRES_DB: jobs
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jmi -d jobs"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://jmi:jmi@db:5432/jobs
+      EMBEDDING_BACKEND: ${EMBEDDING_BACKEND:-sentence-transformers}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
+      HF_HOME: /app/models/hf-cache          # downloaded models persist in ./models between runs
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./reports:/app/reports
+
+volumes:
+  pgdata:

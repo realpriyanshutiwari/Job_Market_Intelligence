@@ -1,0 +1,171 @@
+# Seed examples for the few-shot prototype classifiers (jmi/nlp/prototypes.py).
+# Each class is represented by the AVERAGE embedding of its examples. Add examples (especially ones the
+# classifier gets wrong) to improve it; these were written to resemble patterns seen in the real data.
+
+# 1) Job-summary sentences: only requirement/responsibility sentences are kept in `focus_text`, the text used for
+#    embeddings. Benefits, legal and company-marketing text are the same across unrelated jobs and blur similarity.
+job_sentence:
+  keep: [requirement, responsibility]
+  classes:
+    requirement:
+      - "3+ years of experience with SQL and Python."
+      - "Bachelor's degree in Computer Science, Statistics or a related field."
+      - "Strong knowledge of data modeling and data warehousing concepts."
+      - "Experience with cloud platforms such as AWS or Azure is required."
+      - "Proficiency in Tableau or Power BI."
+      - "Familiarity with machine learning frameworks like PyTorch or TensorFlow is a plus."
+      - "Excellent analytical and problem-solving skills."
+      - "Hands-on experience building ETL pipelines with Airflow or similar tools."
+    responsibility:
+      - "Design, build and maintain scalable data pipelines."
+      - "Develop dashboards and reports for business stakeholders."
+      - "Analyze large datasets to identify trends and provide actionable insights."
+      - "Train, evaluate and deploy machine learning models to production."
+      - "Collaborate with product managers and engineers to define metrics."
+      - "Write complex SQL queries to extract and transform data."
+      - "Monitor data quality and troubleshoot pipeline failures."
+      - "Present findings to senior leadership."
+    benefits:
+      - "Medical, dental and vision insurance."
+      - "401(k) plan with company match."
+      - "Paid time off and paid holidays."
+      - "Competitive salary and annual bonus."
+      - "Flexible working hours and hybrid work options."
+      - "Employee discounts and wellness programs."
+      - "Pay range: $90,000 - $120,000 per year."
+    eeo_legal:
+      - "We are an equal opportunity employer and do not discriminate on the basis of race, religion or gender."
+      - "All qualified applicants will receive consideration for employment without regard to disability or veteran status."
+      - "This job description is not designed to contain a comprehensive listing of duties."
+      - "Applicants must be authorized to work in the United States without sponsorship."
+      - "Reasonable accommodations are available for individuals with disabilities."
+      - "Employment is contingent upon a background check and drug screening."
+    company_about:
+      - "We are a leading global provider of financial services with offices in 30 countries."
+      - "Our mission is to make healthcare more affordable for everyone."
+      - "Founded in 2010, the company has grown to over 5,000 employees."
+      - "Join a fast-growing team that values innovation and collaboration."
+      - "We are proud to be recognized as a great place to work."
+    application_process:
+      - "To apply, please send your resume and cover letter."
+      - "Click apply now to submit your application."
+      - "Contact our recruiter for more information about this position."
+      - "Only shortlisted candidates will be contacted."
+
+# 2) Resume lines -> section. Used to (a) compute years of experience from EXPERIENCE lines only and
+#    (b) check which sections a resume has, even when headings are unusual ("Where I've worked").
+resume_section:
+  # Every line is classified (headings included). A small bonus for the previous line's section ("sequence
+  # smoothing", see nlp/segment.py) lets lines under a heading follow it, without any heading rules.
+  classes:
+    experience:
+      - "Work Experience"
+      - "Professional Experience"
+      - "Data Analyst, Acme Corp, Jan 2021 - Present"
+      - "Built automated reporting in Python, saving 6 hours per week."
+      - "Senior Data Engineer at Globex, 2019 to 2023"
+      - "Led a team of three analysts on the pricing project."
+      - "Worked as a software engineer intern at a fintech startup."
+    education:
+      - "Education"
+      - "B.Tech in Computer Science, VIT University, 2016 - 2020"
+      - "Indian Institute of Technology Madras 2022 - 2026"
+      - "Master of Science in Statistics, University of Pune"
+      - "BS in Data Science and Applications"
+      - "Relevant coursework: machine learning, databases, probability"
+      - "Graduated with a GPA of 3.8"
+    skills:
+      - "Technical Skills"
+      - "Skills"
+      - "Python, SQL, Tableau, Power BI, Excel"
+      - "Tools: Airflow, dbt, Snowflake, Docker, Git"
+      - "Languages: Python, R, Java"
+      - "Soft Skills: Communication, Teamwork, Leadership, Attention to Detail"
+      - "Technical skills: machine learning, statistics, data visualization"
+    projects:
+      - "Projects"
+      - "Academic Projects"
+      - "Built a churn prediction model on a public telecom dataset."
+      - "Personal project: movie recommender system using collaborative filtering."
+      - "Kaggle competition: top 10% in house price prediction."
+      - "Capstone project: sentiment analysis of product reviews with BERT."
+      - "Sales Forecasting Dashboard | Python, Pandas, Power BI"
+    summary:
+      - "Summary"
+      - "Professional Summary"
+      - "Data analyst with three years of experience turning data into decisions."
+      - "Motivated graduate passionate about machine learning and analytics."
+      - "Results-driven data engineer seeking a challenging role."
+    certifications:
+      - "Certifications"
+      - "AWS Certified Solutions Architect - Associate"
+      - "Google Data Analytics Professional Certificate"
+      - "Microsoft Certified: Power BI Data Analyst Associate"
+    activities:
+      - "Leadership"
+      - "Volunteering"
+      - "Mentored 100+ students as a group leader."
+      - "Organized the college data science club hackathon."
+      - "Won first prize in the inter-college analytics competition."
+    contact:
+      - "[name]"
+      - "[phone] | [email] | LinkedIn | GitHub"
+      - "Links: https://www.linkedin.com/in/someone https://github.com/someone"
+      - "Bengaluru, India | Open to relocation"
+
+# 3) Experience bullets: achievement (shows impact) vs duty (lists a task). Recruiters look for achievements.
+bullet:
+  classes:
+    achievement:
+      - "Reduced report preparation time by 40% by automating it in Python."
+      - "Improved model accuracy from 82% to 91%, increasing retention."
+      - "Cut cloud costs by $20K a year by optimizing Spark jobs."
+      - "Launched a dashboard adopted by 40 sales managers."
+      - "Increased conversion by 12% through A/B testing of the checkout page."
+      - "Delivered the migration two weeks ahead of schedule."
+    duty:
+      - "Responsible for creating reports."
+      - "Worked on data cleaning tasks."
+      - "Handled SQL queries for the team."
+      - "Assisted with dashboard maintenance."
+      - "Participated in team meetings and code reviews."
+      - "Was involved in data analysis activities."
+    title_or_header:
+      - "Multi-Source Cinema Audience Forecasting | Python, Pandas, XGBoost"
+      - "Data Analyst, Acme Corp, Jan 2021 - Present"
+      - "Sales Reporting & Forecasting — Rooftop Restaurant | Pandas, Matplotlib"
+      - "Senior Data Engineer at Globex"
+
+# 3b) Career stage from the summary/opening lines: used when the resume has no work dates (fresher detection).
+career_stage:
+  classes:
+    fresher:
+      - "Recent graduate in data science looking for my first role."
+      - "Final-year student seeking an internship in data analytics."
+      - "Data Science graduate from IIT Madras with hands-on project experience."
+      - "Entry-level analyst with academic projects in Python and SQL."
+    experienced:
+      - "Data engineer with 6 years of experience building pipelines at scale."
+      - "Senior analyst who has led analytics teams across three companies."
+      - "Experienced machine learning engineer with production deployments since 2017."
+      - "Professional with over a decade of experience in business intelligence."
+
+# 4) Zero-shot role descriptions for the neural title classifier (jmi/cleaning/roles.py, hybrid mode).
+#    A title is compared with these descriptions; below min_similarity it is "Other".
+role_title:
+  min_similarity: 0.35
+  fallback: Other
+  classes:
+    Data Analyst: ["data analyst", "business data analyst", "analytics analyst who analyzes data and builds reports",
+                   "marketing data analyst", "product analyst working with data", "insights analyst"]
+    BI Analyst: ["business intelligence analyst", "BI developer", "Power BI developer", "Tableau developer",
+                 "reporting analyst building dashboards"]
+    Data Scientist: ["data scientist", "applied scientist machine learning", "decision scientist",
+                     "machine learning scientist", "statistician data science"]
+    ML Engineer: ["machine learning engineer", "MLOps engineer", "AI engineer", "deep learning engineer",
+                  "computer vision engineer", "NLP engineer", "LLM engineer"]
+    Data Engineer: ["data engineer", "big data engineer", "ETL developer", "data platform engineer",
+                    "data pipeline engineer", "data warehouse engineer"]
+    Analytics Engineer: ["analytics engineer", "dbt analytics engineer", "analytics engineering"]
+    Other: ["registered nurse", "sales associate", "software engineer", "accountant", "financial reporting analyst",
+            "customer service representative", "store manager", "project manager", "truck driver", "teacher"]

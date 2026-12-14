@@ -1,0 +1,112 @@
+canonical_name,category,aliases,prerequisites,effort_weeks,kind
+Python,programming,python|python3|python 3|py|jupyter,,4,tool
+R,programming,r programming|r language|rstudio,,4,tool
+SQL,data,sql|structured query language|t-sql|tsql|pl/sql|plsql|ansi sql,,3,tool
+Java,programming,java|java 8|java 11,,6,tool
+Scala,programming,scala,Java,6,tool
+C++,programming,c++|cpp,,8,tool
+JavaScript,programming,javascript|js|ecmascript,,4,tool
+Bash,programming,bash|shell scripting|shell script|unix shell,Linux,2,tool
+Git,engineering,git|github|gitlab|version control,,1,tool
+Linux,engineering,linux|unix|unix/linux,,2,tool
+Pandas,data,pandas,Python,2,tool
+NumPy,data,numpy,Python,1,tool
+Scikit-learn,machine_learning,scikit-learn|sklearn|scikit learn|scikitlearn,Python|Machine Learning,3,tool
+PyTorch,deep_learning,pytorch|torch,Python|Deep Learning,4,tool
+TensorFlow,deep_learning,tensorflow|tf2|keras,Python|Deep Learning,4,tool
+Hugging Face Transformers,deep_learning,hugging face|huggingface|transformers library,PyTorch|NLP,3,tool
+Machine Learning,machine_learning,machine learning|ml|ml models|machine-learning|model training|model evaluation,Statistics|Python,8,concept
+Deep Learning,deep_learning,deep learning|neural networks|neural network|dl,Machine Learning,8,concept
+NLP,deep_learning,nlp|natural language processing|text mining|text analytics,Machine Learning,8,concept
+Computer Vision,deep_learning,computer vision|image processing|cv models,Deep Learning,8,concept
+Large Language Models,deep_learning,llm|llms|large language models|large language model|generative ai|genai|gen ai,NLP,6,concept
+Statistics,math,statistics|statistical analysis|statistical modeling|statistical modelling|statistical methods|statistical techniques|quantitative analysis|statsmodels,,6,concept
+Probability,math,probability,,4,concept
+Linear Algebra,math,linear algebra,,4,concept
+A/B Testing,analytics,a/b testing|a/b test|a/b tests|ab testing|experimentation|experiment design|split testing,Statistics,3,concept
+Time Series,analytics,time series|forecasting|time-series,Statistics,4,concept
+Data Visualization,analytics,data visualization|data visualisation|dataviz|visualization|dashboards|dashboarding|data presentation|matplotlib|seaborn|plotly,,2,concept
+Tableau,bi_tools,tableau|tableau desktop,Data Visualization,2,tool
+Power BI,bi_tools,power bi|powerbi|dax,Data Visualization,2,tool
+Looker,bi_tools,looker|lookml,Data Visualization|SQL,2,tool
+Excel,bi_tools,excel|microsoft excel|ms excel|advanced excel|vlookup|pivot tables,,1,tool
+ETL,data_engineering,etl|elt|data pipelines|data pipeline|extract transform load|etl processes|etl pipelines|data transformation|workflow orchestration,SQL,4,concept
+Apache Spark,data_engineering,spark|apache spark|pyspark|spark sql,Python|SQL,4,tool
+Hadoop,data_engineering,hadoop|hdfs|mapreduce|hive,,4,tool
+Apache Kafka,data_engineering,kafka|apache kafka,,3,tool
+Apache Airflow,data_engineering,airflow|apache airflow,Python|ETL,2,tool
+dbt,data_engineering,dbt|data build tool,SQL,2,tool
+Data Modeling,data_engineering,data modeling|data modelling|dimensional modeling|star schema|database design|data models|relational data models|data model|er diagrams,SQL,3,concept
+Data Warehousing,data_engineering,data warehousing|data warehouse|dwh|data warehouses,SQL|Data Modeling,4,concept
+Snowflake,cloud,snowflake,SQL,2,tool
+BigQuery,cloud,bigquery|google bigquery,SQL,2,tool
+Redshift,cloud,redshift|amazon redshift,SQL,2,tool
+Databricks,cloud,databricks,Apache Spark,2,tool
+AWS,cloud,aws|amazon web services|s3|ec2|sagemaker,,6,tool
+Azure,cloud,azure|microsoft azure|azure data factory,,6,tool
+GCP,cloud,gcp|google cloud|google cloud platform,,6,tool
+Docker,engineering,docker|containers|containerization,Linux,2,tool
+Kubernetes,engineering,kubernetes|k8s,Docker,4,tool
+CI/CD,engineering,ci/cd|cicd|continuous integration|continuous deployment|jenkins|github actions,Git,2,tool
+MLOps,machine_learning,mlops|model deployment|ml ops|mlflow|model monitoring,Machine Learning|Docker,6,concept
+REST APIs,engineering,rest api|rest apis|restful|api development|fastapi|flask,Python,2,concept
+PostgreSQL,data,postgresql|postgres,SQL,2,tool
+MySQL,data,mysql,SQL,1,tool
+MongoDB,data,mongodb|mongo,,2,tool
+Data Analysis,analytics,data analysis|data analytics|analytical skills|analyze data|analyse data|data interpretation|data manipulation|data extraction|data collection|data gathering|datadriven decision making|exploratory data analysis|eda,,4,concept
+Data Cleaning,analytics,data cleaning|data wrangling|data preparation|data quality|data cleansing|data validation|data profiling|data preprocessing,,2,concept
+Business Intelligence,analytics,business intelligence|bi|business intelligence (bi)|data reporting,,4,concept
+Predictive Modeling,machine_learning,predictive modeling|predictive modelling|predictive analytics|classification modelling|classification modeling|classification models|regression models,Machine Learning,4,concept
+Feature Engineering,machine_learning,feature engineering,Machine Learning,2,concept
+Recommender Systems,machine_learning,recommender systems|recommendation systems|recommendation engine,Machine Learning,4,concept
+Reinforcement Learning,machine_learning,reinforcement learning,Machine Learning,8,concept
+Communication,soft_skills,communication|communication skills|written communication|verbal communication|data storytelling|storytelling with data,,0,concept
+Stakeholder Management,soft_skills,stakeholder management|stakeholder engagement,,0,concept
+Problem Solving,soft_skills,problem solving|problem-solving|problemsolving|problemsolving skills|problem solving skills|analytical thinking,,0,concept
+Teamwork,soft_skills,teamwork|collaboration|team player|crossfunctional collaboration|cross-functional collaboration|teamfirst mentality,,0,concept
+Leadership,soft_skills,leadership|team leadership|mentoring,,0,concept
+Project Management,soft_skills,project management|agile|scrum|agile development|agile methodologies|agile engineering practices,,2,concept
+Attention to Detail,soft_skills,attention to detail|detail oriented|detail-oriented|detailoriented,,0,concept
+Data Science,analytics,data science,Statistics|Python,12,concept
+Data Engineering,data_engineering,data engineering,SQL|Python,12,concept
+Data Mining,analytics,data mining,Statistics,4,concept
+Artificial Intelligence,machine_learning,artificial intelligence|ai,Machine Learning,8,concept
+Big Data,data_engineering,big data|big data technologies,,4,concept
+Cloud Computing,cloud,cloud computing|cloud platforms|cloud services,,4,concept
+Data Governance,data,data governance|data stewardship|data privacy,,3,concept
+Data Management,data,data management|database management|data storage,,3,concept
+Data Integration,data_engineering,data integration|data migration,ETL,3,concept
+Data Architecture,data_engineering,data architecture,Data Modeling,6,concept
+Data Lake,data_engineering,data lake|data lakes|lakehouse,,2,concept
+Relational Databases,data,relational databases|rdbms|open source rdbms|sqlite,SQL,2,concept
+NoSQL,data,nosql|nosql databases,,2,concept
+Cassandra,data,cassandra|apache cassandra,NoSQL,2,tool
+SQL Server,data,sql server|microsoft sql server|ms sql server|mssql,SQL,2,tool
+SSIS,data_engineering,ssis,SQL Server,2,tool
+SSRS,bi_tools,ssrs,SQL Server,2,tool
+Oracle,data,oracle|oracle database,SQL,2,tool
+SAS,programming,sas|sas programming,Statistics,4,tool
+SPSS,analytics,spss,Statistics,2,tool
+MATLAB,programming,matlab,,4,tool
+C#,programming,c#,,6,tool
+Alteryx,bi_tools,alteryx,,2,tool
+Google Analytics,analytics,google analytics,,1,tool
+Microsoft Office,office,microsoft office|microsoft office suite|ms office|powerpoint|sharepoint,,1,concept
+DevOps,engineering,devops,Linux,4,concept
+Terraform,engineering,terraform|infrastructure as code,Cloud Computing,2,tool
+Distributed Systems,engineering,distributed systems|distributed computing,,8,concept
+Microservices,engineering,microservices|distributed microservices,REST APIs,4,concept
+Unit Testing,engineering,unit testing|automated testing,,1,concept
+Software Engineering,engineering,software engineering|software development,,8,concept
+Data Structures & Algorithms,engineering,data structures|algorithms|data structures and algorithms,Python,6,concept
+Optimization,math,mathematical optimization|linear programming|gurobi|cplex|operations research,Linear Algebra,6,concept
+Mathematics,math,mathematics,,8,concept
+Hypothesis Testing,math,hypothesis testing|statistical testing,Statistics,2,concept
+Salesforce,business,salesforce,,2,tool
+SAP,business,sap,,4,tool
+Critical Thinking,soft_skills,critical thinking,,0,concept
+Time Management,soft_skills,time management|prioritization|multitasking,,0,concept
+Interpersonal Skills,soft_skills,interpersonal skills,,0,concept
+Presentation Skills,soft_skills,presentation skills,,0,concept
+Adaptability,soft_skills,adaptability,,0,concept
+Gradient Boosting,machine_learning,gradient boosting|xgboost|lightgbm|catboost|gradient boosted trees,Machine Learning,2,tool

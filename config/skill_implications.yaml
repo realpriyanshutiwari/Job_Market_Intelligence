@@ -1,0 +1,54 @@
+# RULE-BASED KNOWLEDGE. NOT USED BY THE APPLICATION AT INFERENCE (the app is neural-only).
+# It is used for two things only:
+#   1. weak labels to CALIBRATE the neural models (semantic-evidence and similar-tool thresholds), and
+#   2. the rule BASELINE that the neural system is compared against in the evaluation reports.
+#
+# How evidence on a resume relates to the skill names job postings use.
+#
+# Why this file exists: postings ask for umbrella terms ("ETL", "Cloud Computing", "Data Engineering"), while
+# resumes list concrete tools ("Airflow", "Snowflake"). Without these rules, a strong data engineer was rated a
+# "Stretch" for Data Engineer roles. These rules are reviewable on purpose: edit them, don't hide them in code.
+
+# 1) IMPLIED: showing any skill on the right is real evidence of the skill on the left.
+#    The advisor counts it (at 75%) and tells the user to ADD THE KEYWORD, because recruiters and
+#    applicant-tracking systems search for the exact word.
+implied_by_skills:
+  ETL: [Apache Airflow, dbt, SSIS, Data Integration]
+  Big Data: [Apache Spark, Hadoop, Apache Kafka, Databricks]
+  Cloud Computing: [AWS, Azure, GCP]
+  Data Warehousing: [Snowflake, Redshift, BigQuery]
+  Relational Databases: [PostgreSQL, MySQL, SQL Server, Oracle]
+  NoSQL: [MongoDB, Cassandra]
+  Machine Learning: [Scikit-learn, PyTorch, TensorFlow, Deep Learning, Predictive Modeling, Gradient Boosting]
+  Deep Learning: [PyTorch, TensorFlow, Hugging Face Transformers]
+  NLP: [Hugging Face Transformers, Large Language Models]
+  Data Visualization: [Tableau, Power BI, Looker]
+  Business Intelligence: [Power BI, Tableau, Looker, SSRS]
+  Data Analysis: [Pandas, Excel, Tableau, Power BI, Statistics]
+  Python: [Pandas, NumPy, Scikit-learn, PyTorch]
+  SQL: [PostgreSQL, MySQL, SQL Server, Oracle, Snowflake, BigQuery, Redshift]
+  Statistics: [A/B Testing, Hypothesis Testing]
+  Linux: [Bash]
+  Data Modeling: [dbt, Data Architecture]
+  Microsoft Office: [Excel]            # found on a real resume: Excel listed, yet advised to "learn Microsoft Office"
+
+# 2) IMPLIED BY THE RESUME'S OWN WORDS: a job title like "Data Engineer" in the experience section is evidence of
+#    the field-level skill postings list as "Data Engineering". Python regexes on the lower-cased resume text.
+implied_by_text:
+  Data Engineering: 'data engineer'
+  Data Science: 'data scien'
+  Data Analysis: 'data analy|\banalyst\b'
+  Machine Learning: 'machine learning|\bml engineer'
+  Business Intelligence: 'business intelligence|\bbi (developer|analyst|engineer)'
+  Software Engineering: 'software (engineer|developer)'
+
+# 3) SIMILAR TOOLS: knowing one makes the others QUICK TO LEARN. This is NOT evidence of having them, so the
+#    advisor never says "add AWS to your resume" because you know Azure. It says "quick to learn, similar to Azure".
+substitutes:
+  - [AWS, Azure, GCP]
+  - [Snowflake, Redshift, BigQuery, Databricks]
+  - [Tableau, Power BI, Looker]
+  - [PyTorch, TensorFlow]
+  - [PostgreSQL, MySQL, SQL Server, Oracle]
+  - [Apache Airflow, dbt]
+  - [Python, R, SAS]

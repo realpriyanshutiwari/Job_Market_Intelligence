@@ -1,0 +1,15 @@
+CREATE SCHEMA IF NOT EXISTS raw;
+CREATE SCHEMA IF NOT EXISTS core;
+CREATE SCHEMA IF NOT EXISTS nlp;
+CREATE SCHEMA IF NOT EXISTS analytics;
+CREATE SCHEMA IF NOT EXISTS meta;
+
+CREATE TABLE IF NOT EXISTS meta.etl_runs (
+    run_id       BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    step         TEXT        NOT NULL,
+    started_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+    finished_at  TIMESTAMPTZ,
+    rows_in      BIGINT,
+    rows_out     BIGINT,
+    details      JSONB
+);

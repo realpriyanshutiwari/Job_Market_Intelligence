@@ -1,0 +1,165 @@
+# Non-data job titles used as extra "Other" TRAINING examples for the neural title classifier.
+# The scoped subset contains (almost) only data roles, so without these the model never sees "Other".
+# Includes near-misses that share words with data roles but are not data jobs. One title per line.
+registered nurse
+nurse practitioner
+licensed practical nurse
+travel nurse icu
+certified nursing assistant
+medical assistant
+physical therapist
+occupational therapist
+pharmacist
+pharmacy technician
+dental hygienist
+physician assistant
+family medicine physician
+home health aide
+caregiver
+cashier
+store manager
+retail sales associate
+assistant store manager
+customer service representative
+call center agent
+barista
+line cook
+restaurant manager
+server
+dishwasher
+warehouse associate
+forklift operator
+delivery driver
+truck driver cdl a
+package handler
+security officer
+janitor
+housekeeper
+maintenance technician
+electrician
+plumber
+hvac technician
+welder
+cnc machinist
+mechanical engineer
+civil engineer
+electrical engineer
+structural engineer
+manufacturing engineer
+quality engineer
+process engineer
+project engineer
+construction manager
+superintendent
+architect
+interior designer
+graphic designer
+ux designer
+product designer
+software engineer
+senior software engineer
+frontend developer
+backend developer
+full stack developer
+java developer
+.net developer
+ios developer
+android developer
+devops engineer
+site reliability engineer
+network engineer
+systems administrator
+it support specialist
+help desk technician
+cybersecurity analyst
+security engineer
+cloud engineer
+qa engineer
+test automation engineer
+technical writer
+product manager
+project manager
+program manager
+scrum master
+account executive
+sales representative
+sales manager
+business development representative
+marketing manager
+marketing coordinator
+social media manager
+content writer
+copywriter
+public relations specialist
+recruiter
+talent acquisition specialist
+hr generalist
+human resources manager
+payroll specialist
+office manager
+administrative assistant
+executive assistant
+receptionist
+data entry clerk
+data entry specialist
+accountant
+senior accountant
+staff accountant
+accounts payable specialist
+accounts receivable clerk
+bookkeeper
+auditor
+tax associate
+financial analyst
+senior financial analyst
+financial reporting analyst
+fp&a analyst
+credit analyst
+budget analyst
+investment banking analyst
+loan officer
+bank teller
+insurance agent
+claims adjuster
+underwriter
+real estate agent
+property manager
+paralegal
+attorney
+legal assistant
+compliance officer
+teacher
+elementary school teacher
+special education teacher
+substitute teacher
+teaching assistant
+professor
+tutor
+librarian
+social worker
+case manager
+counselor
+psychologist
+police officer
+firefighter
+pilot
+flight attendant
+chef
+hairstylist
+fitness trainer
+veterinary technician
+lab technician
+research scientist chemistry
+clinical research coordinator
+biologist
+environmental scientist
+supply chain manager
+logistics coordinator
+purchasing agent
+buyer
+inventory specialist
+operations manager
+general manager
+chief executive officer
+event coordinator
+travel agent

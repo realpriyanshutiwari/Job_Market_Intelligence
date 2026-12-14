@@ -1,0 +1,46 @@
+# Rule-based title -> role family mapping.
+# Rules are checked IN ORDER; the first matching pattern wins, so put specific roles first
+# (e.g. "machine learning engineer" before generic "engineer").
+# Patterns are Python regular expressions applied to the lower-cased job title.
+
+role_families:
+  # Checked FIRST: titles that match data-role patterns but are not data roles (found in the real data):
+  # financial/regulatory "reporting analyst" jobs are accounting, and the 60x-posted
+  # "customer service representative/data analyst/data entry clerk" ad is clerical work.
+  - name: Other
+    patterns: ['financial reporting', 'investor reporting', 'investment reporting', 'regulatory reporting',
+               'data entry', 'customer service']
+  - name: ML Engineer
+    patterns: ['machine learning engineer', '\bml engineer', 'mlops', 'ai engineer', 'deep learning engineer', 'nlp engineer',
+               'computer vision engineer', 'llm engineer', 'machine learning platform', 'ml infrastructure',
+               'software engineer.*(machine learning|\bml\b|\bai\b)']
+  - name: Data Scientist
+    patterns: ['data scien', 'applied scientist', 'research scientist.*(ml|machine learning|ai)', 'machine learning scientist',
+               'decision scien']
+  - name: Data Engineer
+    patterns: ['data engineer', 'etl developer', 'big data', 'data platform engineer', 'data pipeline',
+               'data integration engineer', 'data warehouse (engineer|developer)', 'spark developer']
+  - name: Analytics Engineer
+    patterns: ['analytics engineer']
+  - name: BI Analyst
+    patterns: ['business intelligence', '\bbi\b', 'tableau developer', 'looker developer', 'power bi', 'reporting analyst',
+               'reporting (&|and) analytics']
+  - name: Data Analyst
+    # NOTE: plain "Business Analyst" is deliberately NOT here: in real postings it is mostly a
+    # requirements/process role. Only data-flavoured business analyst titles count.
+    patterns: ['data analyst', 'analytics analyst', 'product analyst', 'marketing analyst', 'business analyst.*data',
+               'quantitative analyst', 'analyst.*data', 'data analytics', 'insights analyst', 'data quality analyst']
+
+# Families outside this list are labelled "Other" and excluded from the project scope.
+
+seniority:
+  # Checked in order; first match wins. Applied to lower-cased title.
+  - level: Intern
+    patterns: ['\bintern', 'internship', 'trainee']
+  - level: Junior
+    patterns: ['\bjunior\b', '\bjr\.?\b', 'entry level', 'entry-level', 'associate', '\bi\b$', 'graduate']
+  - level: Lead
+    patterns: ['\blead\b', 'principal', 'staff', 'head of', 'director', 'manager']
+  - level: Senior
+    patterns: ['\bsenior\b', '\bsr\.?\b', '\biii\b']
+  # anything else -> Mid

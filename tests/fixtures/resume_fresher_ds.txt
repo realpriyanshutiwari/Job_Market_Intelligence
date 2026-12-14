@@ -1,0 +1,32 @@
+CANDIDATE NAME
+[phone] · [email] · LinkedIn · GitHub
+Summary
+Data Science graduate from IIT Madras with hands-on experience cleaning, validating and reconciling multi-source datasets, building risk-prediction models, and turning raw data into clear reports and insights using Python, SQL and Excel. Keen to apply data research and analytics to fraud prevention, risk analysis and financial data intelligence.
+Education
+Indian Institute of Technology (IIT) Madras — 2022 – 2026 BS in Data Science and Applications — Advanced Certificates: ML & Data Science, Programming & App Dev
+Technical Skills
+• Data Processing: Data Cleaning & Validation, Cross-Source Data Integration & Reconciliation, ETL, Feature Engineering
+• Languages: Python (Pandas, NumPy, Scikit-learn, XGBoost, statsmodels), SQL (MySQL, PostgreSQL, SQLite), JavaScript
+• Reporting & BI: Excel, Power BI, Tableau, Google Analytics
+• Analytics & Modelling: EDA, Risk / Classification Modelling, Time-Series Forecasting, A/B Testing, Behavioral Analytics
+• Tools: Git/GitHub, Linux, Docker (Basic), JIRA, Kaggle
+Projects
+Return-to-Origin (RTO) Risk Prediction — E-commerce | Python, Scikit-learn, Risk Analytics
+• Cleaned and analyzed 11K+ e-commerce shipment records to identify the key drivers of Return-to-Origin (RTO) risk.
+• Built and benchmarked classification models (Logistic Regression, Decision Tree, Random Forest, Gradient Boosting); Gradient Boosting performed best (ROC-AUC: 0.73).
+• Turned feature importance (weight, discount, cost-to-weight ratio) into risk signals and recommended strategies to reduce RTO and logistics losses.
+Multi-Source Cinema Audience Forecasting | Python, XGBoost, Data Integration
+• Integrated and reconciled two independent data sources — online bookings (BookNow) and POS transactions (CinePOS) — by mapping theatre IDs across platforms into a single theatre-level daily dataset.
+• Ran data validation and EDA to profile attendance patterns (weekends, holidays, theatre attributes, booking trends) and correctly handle anomalies such as zero-audience (closed-theatre) days.
+• Engineered calendar, categorical and temporal features without temporal leakage; trained an XGBoost regressor on a time-aware train–validation split and delivered forecasts in the required submission format.
+Rooftop Restaurant — Sales Reporting & Forecasting | pandas, matplotlib, statsmodels
+• Analyzed and visualized sales data to report trends and seasonal demand patterns for business decisions.
+• Forecast SKU-wise sales with linear regression on time-series data to support inventory planning.
+• Applied ABC analysis and correlation heatmaps to prioritize high-performing SKUs and design cross-selling strategies.
+Vehicle Parking — Database Web Application | Flask, SQLAlchemy, SQLite
+• Designed relational data models for users, parking lots and spot records using Flask and SQLAlchemy ORM on SQLite.
+• Built an admin dashboard with full CRUD, server-side form validation, role-based access and secure password hashing (Werkzeug).
+Leadership
+• Scaled the AceGrade community to 10,000+ members, driving 250% growth through data-driven branding and engagement.
+• Mentored 100+ students as Group Leader at IIT Madras, leading academic and extracurricular initiatives.
+Soft Skills: Stakeholder Management, Data Storytelling, Leadership, Attention to Detail

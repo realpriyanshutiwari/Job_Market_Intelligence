@@ -1,0 +1,56 @@
+# Runs the whole pipeline on SYNTHETIC data against a real PostgreSQL, then the test suite.
+# Everything is offline-friendly (tfidf embeddings, tiny NER model), so CI needs no Kaggle/HF access.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pipeline-and-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: jmi
+          POSTGRES_PASSWORD: jmi
+          POSTGRES_DB: jobs
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U jmi -d jobs"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://jmi:jmi@localhost:5432/jobs
+      EMBEDDING_BACKEND: tfidf
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install (CPU-only torch first, much smaller download)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+          pip install -e .
+      - name: Unit tests (no database needed)
+        run: pytest -q --ignore=tests/test_database.py
+      - name: Pipeline on synthetic data
+        run: |
+          make sample
+          make pipeline
+          make weak-labels
+          make train-ner-tiny
+          make evaluate-nlp-smoke
+          make eval-titles
+          NER_MODEL_DIR=models/ner-tiny make rank-silver
+      - name: Full test suite incl. database integration tests
+        run: pytest -q
+      - name: Upload generated reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: reports/

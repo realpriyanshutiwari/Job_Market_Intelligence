@@ -11,7 +11,7 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-89%20passing-2EA44F)
 
-[Overview](#overview) · [Architecture](#architecture) · [NLP components](#nlp-components) · [Results](#results) · [Getting started](#getting-started)
+[Overview](#overview) · [Architecture](#architecture) · [NLP components](#nlp-components) · [Results](#results) · [Getting started](#getting-started) 
 
 </div>
 
@@ -123,8 +123,8 @@ Role families: Data Analyst, BI Analyst, Data Scientist, Data Engineer, ML Engin
 **Requirements:** Python 3.10+, PostgreSQL, about 2 GB of disk for models. A GPU is optional; every step was run on CPU.
 
 ```bash
-git clone https://github.com/realpriyanshutiwari/job-market-intelligence.git
-cd job-market-intelligence
+git clone https://github.com/realpriyanshutiwari/Job_Market_Intelligence.git
+cd Job_Market_Intelligence
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r requirements.txt && pip install -e .
